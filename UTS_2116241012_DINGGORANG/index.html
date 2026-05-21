@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roger Burger</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <h1>Roger Burger</h1>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#checkout">Checkout</a>
+    <a href="#reviewSection">Review</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <h2>Burger Enak, Cepat, dan Murah!</h2>
+
+    <p>
+      Layanan pickup, delivery, dan dine in tersedia setiap hari.
+    </p>
+
+    <p>
+      Website dibuat oleh: Nama Anda
+    </p>
+
+    <button onclick="scrollToMenu()">
+      Pesan Sekarang
+    </button>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu">
+
+    <h2>Daftar Menu</h2>
+
+    <div class="filter-buttons">
+      <button onclick="filterMenu('all')">Semua</button>
+      <button onclick="filterMenu('burger')">Burger</button>
+      <button onclick="filterMenu('drink')">Minuman</button>
+      <button onclick="filterMenu('snack')">Snack</button>
+    </div>
+
+    <div class="menu-container" id="menuContainer"></div>
+
+  </section>
+
+  <!-- CART -->
+  <section class="cart-section">
+
+    <h2>Keranjang Belanja</h2>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Menu</th>
+          <th>Harga</th>
+          <th>Qty</th>
+          <th>Total</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+
+      <tbody id="cartBody"></tbody>
+
+    </table>
+
+    <div class="summary">
+      <p>Subtotal: Rp <span id="subtotal">0</span></p>
+      <p>Biaya Layanan: Rp <span id="service">0</span></p>
+      <p>Ongkir: Rp <span id="shipping">0</span></p>
+
+      <h3>
+        Total: Rp <span id="total">0</span>
+      </h3>
+    </div>
+
+  </section>
+
+  <!-- CHECKOUT -->
+  <section id="checkout">
+
+    <h2>Checkout</h2>
+
+    <form id="checkoutForm">
+
+      <label>Nama</label>
+      <input type="text" id="name">
+
+      <label>Nomor Telepon</label>
+      <input type="text" id="phone">
+
+      <label>Jenis Layanan</label>
+
+      <select id="serviceType">
+        <option value="pickup">Pickup</option>
+        <option value="delivery">Delivery</option>
+        <option value="dinein">Dine In</option>
+      </select>
+
+      <label>Alamat</label>
+      <textarea id="address"></textarea>
+
+      <label>Catatan Pesanan</label>
+      <textarea id="note"></textarea>
+
+      <label>Metode Pembayaran</label>
+
+      <select id="payment">
+        <option value="cash">Cash</option>
+        <option value="qris">QRIS</option>
+      </select>
+
+      <button type="submit">
+        Checkout Sekarang
+      </button>
+
+    </form>
+
+  </section>
+
+  <!-- RECEIPT -->
+  <section id="receipt" class="receipt hidden">
+
+    <h2>Struk Pesanan</h2>
+
+    <div id="receiptContent"></div>
+
+    <br>
+
+    <button onclick="closeReceipt()">
+      Tutup Struk
+    </button>
+
+  </section>
+
+  <!-- REVIEW -->
+  <section id="reviewSection" class="hidden">
+
+    <h2>Rating Kepuasan Pelanggan</h2>
+
+    <p>
+      Terima kasih telah memesan di Roger Burger!
+      Kami sangat menghargai jika Anda dapat memberikan
+      rating dan komentar mengenai pengalaman Anda.
+    </p>
+
+    <form id="reviewForm">
+
+      <label>Nama Pelanggan</label>
+      <input type="text" id="reviewName">
+
+      <label>Rating</label>
+
+      <select id="ratingValue">
+        <option value="5">⭐⭐⭐⭐⭐ - Sangat Puas</option>
+        <option value="4">⭐⭐⭐⭐ - Puas</option>
+        <option value="3">⭐⭐⭐ - Lumayan</option>
+        <option value="2">⭐⭐ - Kurang</option>
+        <option value="1">⭐ - Buruk</option>
+      </select>
+
+      <label>Komentar</label>
+      <textarea id="reviewComment"></textarea>
+
+      <button type="submit">
+        Kirim Review
+      </button>
+
+    </form>
+
+    <div id="reviewList"></div>
+
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+
+  <h3>Kontak Roger Burger</h3>
+
+  <p>📍 Jl. Puri Asri No. C1, Bandung</p>
+  <p>📞 0813-8441-6435</p>
+  <p>📧 bonaydenser@gmail.com</p>
+  <p>🕒 Buka setiap hari 10.00 - 22.00</p>
+
+  <br>
+
+  <p>
+    © 2026 Roger Burger | Fast Food Restaurant
+  </p>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
